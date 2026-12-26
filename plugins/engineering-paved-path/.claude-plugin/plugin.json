@@ -1,0 +1,20 @@
+{
+  "name": "engineering-paved-path",
+  "version": "1.0.0",
+  "description": "Engineering skills for TypeScript apps: React, Next.js, Fastify, Drizzle, Postgres, Zod, architecture, testing, and security",
+  "author": {
+    "name": "Oleksii Dytiuk"
+  },
+  "homepage": "https://github.com/Ale0078/ai-marketplace-example/tree/main/plugins/engineering-paved-path",
+  "repository": "https://github.com/Ale0078/ai-marketplace-example",
+  "license": "MIT",
+  "keywords": [
+    "react",
+    "nextjs",
+    "fastify",
+    "typescript",
+    "architecture",
+    "testing",
+    "security"
+  ]
+}

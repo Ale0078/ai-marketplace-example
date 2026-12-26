@@ -1,0 +1,31 @@
+{
+  "name": "sdd-engineering",
+  "version": "1.0.0",
+  "description": "Spec-driven development: write a spec, plan it, build it, and verify the result",
+  "author": {
+    "name": "Oleksii Dytiuk"
+  },
+  "homepage": "https://github.com/Ale0078/ai-marketplace-example/tree/main/plugins/sdd-engineering",
+  "repository": "https://github.com/Ale0078/ai-marketplace-example",
+  "license": "MIT",
+  "keywords": [
+    "spec-driven-development",
+    "planning",
+    "agents",
+    "workflow"
+  ],
+  "dependencies": [
+    {
+      "name": "engineering-paved-path",
+      "version": "^1.0.0"
+    },
+    {
+      "name": "research-tools",
+      "version": "^1.0.0"
+    },
+    {
+      "name": "architecture-review",
+      "version": "^1.0.0"
+    }
+  ]
+}

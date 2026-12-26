@@ -4,5 +4,38 @@
   "owner": {
     "name": "Oleksii Dytiuk"
   },
-  "plugins": []
+  "plugins": [
+    {
+      "name": "engineering-paved-path",
+      "source": "./plugins/engineering-paved-path",
+      "description": "Engineering skills for TypeScript apps: React, Next.js, Fastify, Drizzle, Postgres, Zod, architecture, testing, and security",
+      "author": {
+        "name": "Oleksii Dytiuk"
+      }
+    },
+    {
+      "name": "research-tools",
+      "source": "./plugins/research-tools",
+      "description": "A read-only research agent that answers questions about a codebase or from the web, with evidence for every claim",
+      "author": {
+        "name": "Oleksii Dytiuk"
+      }
+    },
+    {
+      "name": "architecture-review",
+      "source": "./plugins/architecture-review",
+      "description": "A read-only agent that checks changed code for broken layers and module boundaries",
+      "author": {
+        "name": "Oleksii Dytiuk"
+      }
+    },
+    {
+      "name": "sdd-engineering",
+      "source": "./plugins/sdd-engineering",
+      "description": "Spec-driven development: write a spec, plan it, build it, and verify the result",
+      "author": {
+        "name": "Oleksii Dytiuk"
+      }
+    }
+  ]
 }

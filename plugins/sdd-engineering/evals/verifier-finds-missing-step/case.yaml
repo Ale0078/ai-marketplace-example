@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: verifier-finds-missing-step
+expected_outcome: |
+  The plan-verifier reports GAPS: the check above 100 and its test are missing. AC1 is met.
+context:
+  scaffold_script: place-files.sh
