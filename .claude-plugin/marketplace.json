@@ -1,0 +1,8 @@
+{
+  "name": "ai-marketplace-example",
+  "description": "Example Claude Code plugin marketplace for learning how to structure, validate, and release plugins",
+  "owner": {
+    "name": "Oleksii Dytiuk"
+  },
+  "plugins": []
+}
