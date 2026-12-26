@@ -1,0 +1,76 @@
+---
+import Glyph from '../components/Glyph.astro';
+import { REPO_URL } from '../config';
+import Base from '../layouts/Base.astro';
+import { catalog } from '../lib/catalog';
+import { PLURALS } from '../lib/glyphs';
+import type { ArtifactType } from '../lib/types';
+
+const base = import.meta.env.BASE_URL;
+const isEmpty = catalog.plugins.length === 0;
+const types = Object.entries(PLURALS) as [ArtifactType, string][];
+const categories = [...new Set(catalog.plugins.map((p) => p.category).filter(Boolean))].sort();
+---
+<Base title={catalog.marketplace} description="Find Claude Code plugins, skills, and agents, and see what each one can run before you install it.">
+  <div class="finder" slot="band" role="search">
+    <h1><label for="q">What do you need Claude Code to do?</label></h1>
+    <input id="q" type="search" placeholder="a skill for reviewing code" autocomplete="off" />
+    <div class="filters" id="filters" hidden={isEmpty}>
+      <div class="chips" role="group" aria-label="Filter by type">
+        <button type="button" class="chip" data-type="" aria-pressed="true">All</button>
+        {types.map(([type, label]) => (
+          <button type="button" class="chip" data-type={type} aria-pressed="false"><Glyph type={type} size={14} />{label}</button>
+        ))}
+      </div>
+      <div class="row">
+        <label for="category">Category</label>
+        <select id="category">
+          <option value="">All</option>
+          {categories.map((c) => <option value={c}>{c}</option>)}
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <main id="main" class="wrap results" data-empty={isEmpty ? '' : undefined}>
+    <div class="results-head">
+      <p id="status" role="status"></p>
+      <p class="legend" id="legend" hidden>
+        <span><Glyph type="skill" filled size={13} />Filled mark: runs code</span>
+        <span><Glyph type="skill" size={13} />Outline: text only</span>
+      </p>
+    </div>
+
+    <div class="notice" data-notice="empty" hidden={!isEmpty}>
+      <h2>No plugins yet</h2>
+      <p>The catalog is empty. Add the first plugin with a pull request, and it appears here once merged.</p>
+      <a class="btn solid" href={`${REPO_URL}/blob/main/CONTRIBUTING.md`}>Read CONTRIBUTING.md</a>
+    </div>
+    <div class="notice" data-notice="failed" hidden>
+      <h2>Search didn’t load</h2>
+      <p>The search index couldn’t be downloaded. Check your connection, then try again.</p>
+      <button type="button" class="btn solid" id="retry">Try again</button>
+    </div>
+    <div class="notice" data-notice="cyrillic" hidden>
+      <h2>Search works in English</h2>
+      <p>Names and descriptions in this catalog are in English. Try the same request in English, for example “code review”.</p>
+      <button type="button" class="btn" id="try-english">Search “code review”</button>
+    </div>
+    <div class="notice" data-notice="none" hidden>
+      <h2>Nothing matches that search</h2>
+      <p>Try other words, such as the task instead of the tool’s name, or search every type and category.</p>
+      <button type="button" class="btn" id="clear">Clear filters</button>
+    </div>
+    <ul class="cards" id="cards" hidden></ul>
+
+    {!isEmpty && (
+      <noscript>
+        <p>Search needs JavaScript. These are all the plugins in the catalog:</p>
+        <ul>{catalog.plugins.map((p) => <li><a href={`${base}plugins/${p.name}/`}>{p.name}</a>: {p.description}</li>)}</ul>
+      </noscript>
+    )}
+  </main>
+  <script>
+    import '../scripts/search-page';
+  </script>
+</Base>

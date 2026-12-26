@@ -1,0 +1,55 @@
+{
+  "name": "ai-marketplace-example",
+  "owner": {
+    "name": "Test"
+  },
+  "plugins": [
+    {
+      "name": "code-review",
+      "source": "./plugins/code-review",
+      "category": "quality",
+      "tags": [
+        "review",
+        "pull-request",
+        "diff"
+      ]
+    },
+    {
+      "name": "test-runner",
+      "source": "./plugins/test-runner",
+      "category": "quality",
+      "tags": [
+        "tests",
+        "ci"
+      ],
+      "description": "Runs only the tests that touch the files you changed.",
+      "version": "1.0.3"
+    },
+    {
+      "name": "release-notes",
+      "source": "./plugins/release-notes",
+      "category": "writing",
+      "tags": [
+        "changelog"
+      ]
+    },
+    {
+      "name": "hostile-readme",
+      "source": "./plugins/hostile-readme",
+      "category": "writing"
+    },
+    {
+      "name": "api-docs",
+      "source": {
+        "source": "npm",
+        "package": "@example/api-docs"
+      },
+      "category": "writing",
+      "version": "3.1.0",
+      "tags": [
+        "openapi"
+      ],
+      "description": "Writes reference pages from an OpenAPI file."
+    }
+  ]
+}

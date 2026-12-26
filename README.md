@@ -27,6 +27,7 @@ Plugins run with your user privileges. Review a plugin before you install it.
 | `.claude-plugin/marketplace.json` | The catalog: marketplace name, owner, and one entry per plugin |
 | `plugins/` | One directory per plugin |
 | `.github/workflows/validate.yml` | Checks the catalog and every plugin on each pull request |
+| `site/` | The catalog site, published on GitHub Pages |
 | `scripts/` | Prepare a plugin release or a rollback |
 | `docs/` | Rules for writing, reviewing, and releasing plugins |
 
@@ -36,7 +37,7 @@ Plugins run with your user privileges. Review a plugin before you install it.
 - [Plugin guidelines](docs/PLUGIN-GUIDELINES.md): structure, naming, and common mistakes
 - [Security](docs/SECURITY.md): review checklist and vulnerability reports
 - [Releases](docs/RELEASES.md): versions, rollbacks, updates, renames, and removals
-- [Site specification](docs/SITE-SPEC.md): the planned catalog site on GitHub Pages
+- [Site specification](docs/SITE-SPEC.md): how the catalog site works
 
 ## License
 

@@ -1,0 +1,196 @@
+---
+import Glyph from '../../components/Glyph.astro';
+import PanelTable from '../../components/PanelTable.astro';
+import Base from '../../layouts/Base.astro';
+import { catalog } from '../../lib/catalog';
+import { addMarketplaceInSession, installInSession } from '../../lib/commands';
+import { LABELS, summarize } from '../../lib/glyphs';
+import type { Plugin } from '../../lib/types';
+
+export function getStaticPaths() {
+  return catalog.plugins.map((plugin) => ({ params: { name: plugin.name }, props: { plugin } }));
+}
+
+const { plugin } = Astro.props as { plugin: Plugin };
+const { external, components, hooks, mcp, mods, executables, extras } = plugin;
+const facts = [
+  ['Version', plugin.version],
+  ['Category', plugin.category],
+  ['Author', plugin.author],
+  ['License', plugin.license],
+  ['Source', external?.kind ?? ''],
+].filter(([, value]) => value);
+const steps = [
+  ['1. Add the marketplace, once', addMarketplaceInSession],
+  ['2. Install the plugin', installInSession(plugin.name, catalog.marketplace)],
+];
+const running = components.filter((c) => c.allowedTools || c.shell.length);
+const isInert = !mods.length && !hooks.length && !mcp.length && !running.length && !executables.length;
+const title = (type: string, name: string) => (type === 'command' ? `/${name}` : name);
+---
+<Base title={`${plugin.name} · ${catalog.marketplace}`} description={plugin.description || `The ${plugin.name} plugin for Claude Code.`}>
+  <main id="main" class="wrap page">
+    <div class="columns">
+      <div class="stack" style="flex: 999 1 460px">
+        <h1 class="title">{plugin.name}</h1>
+        {plugin.description && <p class="lead">{plugin.description}</p>}
+        {plugin.parts.length > 0 && (
+          <div class="row">
+            <span class="glyphs">{plugin.parts.map((p) => <Glyph type={p.type} filled={p.runs} size={24} />)}</span>
+            <span class="muted">{summarize(plugin.parts)}</span>
+          </div>
+        )}
+        <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        {plugin.sourceUrl && !external && <p><a href={plugin.sourceUrl}>View the source on GitHub</a></p>}
+      </div>
+      <section class="box stack" aria-labelledby="install" style="flex: 1 1 440px">
+        <h2 id="install">Install</h2>
+        {steps.map(([label, command]) => (
+          <div class="step">
+            <span>{label}</span>
+            <div class="command"><code>{command}</code><button type="button" class="copy" data-copy={command} aria-label={`Copy: ${label}`}>Copy</button></div>
+          </div>
+        ))}
+        <button type="button" class="btn solid" data-bundle-toggle={plugin.name} hidden>Add to bundle</button>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="runs">
+      <div class="panel-head">
+        <h2 class="section-title" id="runs">What this plugin can run</h2>
+        <p class="muted small">Listed from the plugin’s files. This is not a security audit.</p>
+      </div>
+      {external && (
+        <div class="panel-none">
+          <strong>Contents not checked</strong>
+          <p class="muted">
+            External source: contents not indexed. This page shows only what the catalog says about the plugin.
+            {external.url && <a href={external.url}>View the source</a>}
+          </p>
+        </div>
+      )}
+      {!external && isInert && <div class="panel-none"><strong>No executable components found</strong></div>}
+      {mods.length > 0 && (
+        <div class="panel-row">
+          <div>
+            <h3><Glyph type="mod" filled />Mods</h3>
+            <p>Runs inside Claude Code with your permissions and can approve tool calls</p>
+          </div>
+          <PanelTable title="Mods" columns={[['Module', '70%'], ['File', '30%']]}>
+            {mods.map((m) => (
+              <tr id={m.anchor}><th scope="row" data-label="Module"><code>{m.path}</code></th><td data-label="File"><a href={m.sourceUrl}>Source</a></td></tr>
+            ))}
+          </PanelTable>
+        </div>
+      )}
+      {hooks.length > 0 && (
+        <div class="panel-row">
+          <div><h3><Glyph type="hook" filled />Hooks</h3></div>
+          <PanelTable title="Hooks" columns={[['Event', '20%'], ['Matcher', '16%'], ['Runs', '40%'], ['Declared in', '24%']]}>
+            {hooks.map((h) => (
+              <tr id={h.anchor}>
+                <th scope="row" data-label="Event"><code>{h.event}</code></th>
+                <td data-label="Matcher">{h.matcher ? <code>{h.matcher}</code> : 'Any'}</td>
+                <td data-label="Runs"><code>{h.action}</code></td>
+                <td data-label="Declared in"><a href={h.sourceUrl}>{h.declaredIn}</a></td>
+              </tr>
+            ))}
+          </PanelTable>
+        </div>
+      )}
+      {mcp.length > 0 && (
+        <div class="panel-row">
+          <div>
+            <h3><Glyph type="mcp" filled />MCP servers</h3>
+            <p>Variables and headers are listed by name. Their values never appear on this site.</p>
+          </div>
+          <PanelTable title="MCP servers" columns={[['Server', '24%'], ['Command or URL', '44%'], ['Variables and headers', '32%']]}>
+            {mcp.map((s) => (
+              <tr id={s.anchor}>
+                <th scope="row" data-label="Server"><a href={s.sourceUrl}><code>{s.name}</code></a></th>
+                <td data-label="Command or URL"><code>{s.target}</code></td>
+                <td data-label="Variables and headers">
+                  {s.env.map((name) => <div><code>{name}</code></div>)}
+                  {s.headers.map((name) => <div><code>{name}</code> header</div>)}
+                  {!s.env.length && !s.headers.length && 'None'}
+                </td>
+              </tr>
+            ))}
+          </PanelTable>
+        </div>
+      )}
+      {running.length > 0 && (
+        <div class="panel-row">
+          <div>
+            <h3><Glyph type="command" filled />Skills and commands</h3>
+            <p>Allowed tools are used without asking.</p>
+          </div>
+          <PanelTable title="Skills and commands" columns={[['Name', '24%'], ['Allowed tools', '38%'], ['Shell commands in the text', '38%']]}>
+            {running.map((c) => (
+              <tr>
+                <th scope="row" data-label="Name"><a href={`#${c.anchor}`}><code>{title(c.type, c.name)}</code></a></th>
+                <td data-label="Allowed tools">{c.allowedTools ? <code>{c.allowedTools}</code> : 'None'}</td>
+                <td data-label="Shell commands in the text">{c.shell.length ? c.shell.map((s) => <div><code>{s}</code></div>) : 'None'}</td>
+              </tr>
+            ))}
+          </PanelTable>
+        </div>
+      )}
+      {executables.length > 0 && (
+        <div class="panel-row">
+          <div>
+            <h3>Other executables</h3>
+            <p>LSP servers, monitors, workflows, and files in <code>scripts/</code> and <code>bin/</code></p>
+          </div>
+          <PanelTable title="Other executables" columns={[['File or command', '56%'], ['Kind', '22%'], ['Source', '22%']]}>
+            {executables.map((e) => (
+              <tr><th scope="row" data-label="File or command"><code>{e.name}</code></th><td data-label="Kind">{e.kind}</td><td data-label="Source"><a href={e.sourceUrl}>Source</a></td></tr>
+            ))}
+          </PanelTable>
+        </div>
+      )}
+    </section>
+
+    {(components.length > 0 || extras.length > 0 || plugin.readmeHtml) && (
+      <div class="columns">
+        {(components.length > 0 || extras.length > 0) && (
+          <section class="stack" aria-labelledby="components" style="flex: 999 1 540px">
+            <h2 class="section-title" id="components">Components</h2>
+            {components.length > 0 && (
+              <div>
+                {components.map((c, i) => (
+                  <details class="component" id={c.anchor} open={i === 0}>
+                    <summary>
+                      <span>
+                        <Glyph type={c.type} filled={c.runs} />
+                        <h3>{title(c.type, c.name)}</h3>
+                        <span class="muted small">{LABELS[c.type]}</span>
+                        <span class="about">{c.description}</span>
+                      </span>
+                    </summary>
+                    <div class="prose">
+                      <Fragment set:html={c.html} />
+                      <p><a href={c.sourceUrl}>View {c.sourcePath.split('/').at(-1)} on GitHub</a></p>
+                    </div>
+                  </details>
+                ))}
+              </div>
+            )}
+            {extras.length > 0 && (
+              <p class="muted">Also included: {extras.map((e, i) => <>{i > 0 && ', '}<a href={e.sourceUrl}>{e.name}</a> ({e.kind.toLowerCase()})</>)}</p>
+            )}
+          </section>
+        )}
+        {plugin.readmeHtml && (
+          <section class="stack" aria-labelledby="readme" style="flex: 1 1 400px">
+            <h2 class="section-title" id="readme">README</h2>
+            <div class="prose" style="border-top: 1px solid var(--line); padding-top: 18px" set:html={plugin.readmeHtml} />
+          </section>
+        )}
+      </div>
+    )}
+  </main>
+  <script>
+    import '../../scripts/plugin-page';
+  </script>
+</Base>

@@ -1,0 +1,21 @@
+{
+  "name": "code-review",
+  "version": "1.2.0",
+  "description": "Reviews a diff before you open a pull request.",
+  "author": {
+    "name": "Test Author"
+  },
+  "license": "MIT",
+  "mcpServers": {
+    "ci-status": {
+      "command": "node",
+      "args": [
+        "servers/ci-status.mjs"
+      ],
+      "env": {
+        "CI_TOKEN": "secret-env-value",
+        "CI_PROJECT": "demo"
+      }
+    }
+  }
+}

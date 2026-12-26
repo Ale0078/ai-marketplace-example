@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "issue-tracker": {
+      "type": "http",
+      "url": "https://user:secret-password@mcp.example.com/issues?key=secret-query",
+      "headers": {
+        "Authorization": "Bearer secret-header"
+      }
+    }
+  }
+}

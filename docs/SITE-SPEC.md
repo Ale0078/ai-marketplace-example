@@ -1,6 +1,6 @@
 # Marketplace site specification
 
-> **Status:** draft for review. Nothing described here is built yet.
+> **Status:** version 1 is built in [`site/`](../site/README.md).
 
 ## Goal
 
@@ -22,7 +22,7 @@ GitHub Pages serves only static files, so all processing happens at build time o
 - The site is served from `https://ale0078.github.io/ai-marketplace-example/`, so every link must respect the `/ai-marketplace-example/` base path.
 
 ```text
-marketplace.json + plugins/ + docs/
+marketplace.json + plugins/
   → extractor
   → catalog.json (data) + search-index.json (index)
   → static pages
@@ -35,13 +35,13 @@ marketplace.json + plugins/ + docs/
 
 ### Artifacts
 
-Searchable types: `plugin`, `skill`, `agent`, `command`, `hook`, `mod`, `mcp`, and `doc` (files in `docs/`). Other components, such as LSP servers, monitors, workflows, themes, output styles, and `bin/`, are only listed on the plugin page.
+Searchable types: `plugin`, `skill`, `agent`, `command`, `hook`, `mod`, and `mcp`. The repository's own `docs/` aren't shown on the site. Other components, such as LSP servers, monitors, workflows, themes, output styles, and `bin/`, are only listed on the plugin page.
 
 | Field | Notes |
 | :- | :- |
 | `id`, `type`, `name`, `description` | Always present. `description` may be empty |
 | `body` | Full text, used for search and excerpts |
-| `plugin` | Parent plugin. Empty for docs |
+| `plugin` | Parent plugin |
 | `version` | From `plugin.json`, otherwise from the catalog entry |
 | `category`, `tags` | From the catalog entry |
 | `sourcePath`, `sourceUrl` | The URL points to the commit the site was built from |
@@ -91,7 +91,7 @@ Each card shows the type, name, description, an excerpt with the match highlight
 
 Claude Code installs plugins, not single skills or agents. A card for a nested artifact therefore says "Installs with `<plugin>`" and links to that artifact's section on the plugin page.
 
-Actions: open, copy the install command, and add the plugin to the bundle. A `doc` card only links to the file on GitHub.
+Actions: open, copy the install command, and add the plugin to the bundle.
 
 ## Plugin page
 

@@ -1,0 +1,5 @@
+{
+  "name": "release-notes",
+  "version": "0.4.1",
+  "description": "Drafts release notes from merged pull requests."
+}
