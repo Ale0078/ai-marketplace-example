@@ -1,6 +1,6 @@
 # Plugins specification
 
-> **Status:** built as version 1.0.0, not released yet.
+> **Status:** released as version 1.0.0.
 
 Four plugins extracted from [`Ale0078/dev-digest`](https://github.com/Ale0078/dev-digest) (commit `ed9dbd4`). `sdd-engineering` is the product: a spec-driven development workflow. The other three are its dependencies, and each one can also be installed alone.
 

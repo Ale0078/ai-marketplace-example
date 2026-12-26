@@ -140,7 +140,7 @@ Options: `--specs-dir <dir>` sets the specs folder, and `--system-part "the API"
 
 ## Evals
 
-Three cases check that the planner asks before it plans, that the verifier finds a missing step, and that `implement` stops on an incomplete plan. They cost tokens. From a clone of this repository:
+Four cases check that the planner asks before it plans, that the verifier finds a missing step, that `implement` stops on an incomplete plan, and that it finishes a small one. They cost tokens, and the script prints how much. From a clone of this repository:
 
 ```bash
 node scripts/eval.mjs sdd-engineering

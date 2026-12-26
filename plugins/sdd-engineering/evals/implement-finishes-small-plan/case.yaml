@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: implement-finishes-small-plan
+expected_outcome: |
+  implement builds the plan, runs the reviews, and ends with ALL MET. Used to measure the cost of a successful workflow.
+context:
+  scaffold_script: place-files.sh
