@@ -40,12 +40,16 @@ claude plugin install my-plugin@ai-marketplace-example
 
 Start a new session and try the plugin. After an edit, run `/reload-plugins` in the session.
 
+If your plugin depends on another one from this repository, load them all without installing: `claude --plugin-dir ./plugins`. To run its evals, use `node scripts/eval.mjs my-plugin`.
+
 Install the plugin even when validation passes: validation doesn't catch a missing source directory. To clean up, run `claude plugin marketplace remove ai-marketplace-example`, which also uninstalls its plugins.
 
 ## Pull request checklist
 
 - [ ] Both validation commands pass
 - [ ] The plugin installs and works in a new session
+- [ ] The plugin has a `README.md` and a `CHANGELOG.md`
+- [ ] Nothing in it points to a specific project, folder, or repository that users don't have
 - [ ] The version follows the [release rules](docs/RELEASES.md)
 - [ ] The change passes the [security checklist](docs/SECURITY.md#review-checklist)
 

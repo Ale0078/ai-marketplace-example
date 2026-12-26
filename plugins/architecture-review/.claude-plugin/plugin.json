@@ -1,0 +1,22 @@
+{
+  "name": "architecture-review",
+  "version": "1.0.0",
+  "description": "A read-only agent that checks changed code for broken layers and module boundaries",
+  "author": {
+    "name": "Oleksii Dytiuk"
+  },
+  "homepage": "https://github.com/Ale0078/ai-marketplace-example/tree/main/plugins/architecture-review",
+  "repository": "https://github.com/Ale0078/ai-marketplace-example",
+  "license": "MIT",
+  "keywords": [
+    "architecture",
+    "code-review",
+    "agent"
+  ],
+  "dependencies": [
+    {
+      "name": "engineering-paved-path",
+      "version": "^1.0.0"
+    }
+  ]
+}

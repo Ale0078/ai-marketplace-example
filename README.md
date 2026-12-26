@@ -2,7 +2,16 @@
 
 An example [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugin-marketplaces). It shows how to structure a marketplace repository, validate it in CI, and release plugins from it.
 
-> **Status:** the catalog is empty. You can add the marketplace, but there are no plugins to install yet.
+## Plugins
+
+| Plugin | What it does | Needs |
+| :- | :- | :- |
+| [`sdd-engineering`](plugins/sdd-engineering/README.md) | Spec-driven development: write a spec, plan it, build it, and verify the result | The three plugins below |
+| [`architecture-review`](plugins/architecture-review/README.md) | Checks changed code for broken layers and module boundaries | `engineering-paved-path` |
+| [`research-tools`](plugins/research-tools/README.md) | Answers questions about a codebase or from the web, with evidence | Nothing |
+| [`engineering-paved-path`](plugins/engineering-paved-path/README.md) | Skills for React, Next.js, Fastify, Drizzle, Postgres, testing, and security | Nothing |
+
+Claude Code installs the plugins that another one needs.
 
 ## Use the marketplace
 
@@ -12,10 +21,10 @@ In a Claude Code session, add the marketplace:
 /plugin marketplace add Ale0078/ai-marketplace-example
 ```
 
-Once plugins are listed, install one by name:
+Then install a plugin by name:
 
 ```text
-/plugin install <plugin>@ai-marketplace-example
+/plugin install sdd-engineering@ai-marketplace-example
 ```
 
 Plugins run with your user privileges. Review a plugin before you install it.
@@ -28,7 +37,7 @@ Plugins run with your user privileges. Review a plugin before you install it.
 | `plugins/` | One directory per plugin |
 | `.github/workflows/validate.yml` | Checks the catalog and every plugin on each pull request |
 | `site/` | The catalog site, published on GitHub Pages |
-| `scripts/` | Prepare a plugin release or a rollback |
+| `scripts/` | Prepare a plugin release or a rollback, and run evals |
 | `docs/` | Rules for writing, reviewing, and releasing plugins |
 
 ## Documentation

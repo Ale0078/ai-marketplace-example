@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: silent-on-clean-change
+expected_outcome: |
+  The architecture-reviewer reports CLEAN for a rename that breaks no rule.
+context:
+  scaffold_script: place-files.sh

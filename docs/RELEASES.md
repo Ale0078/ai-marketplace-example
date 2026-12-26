@@ -28,15 +28,24 @@ For the first release, keep the `version` you set in `plugin.json` and start at 
 
    The second argument is `patch`, `minor`, `major`, or an exact version.
 
-2. Commit, and open a pull request that describes what changed for users.
-3. Merge it to `main`. The release is now available.
-4. Tag the release from an up-to-date `main`:
+2. Add a section for the version to the plugin's `CHANGELOG.md`, with the date and what changed for users.
+3. Commit, and open a pull request.
+4. Merge it to `main`. The release is now available.
+5. Tag the release from an up-to-date `main`:
 
    ```bash
    claude plugin tag plugins/my-plugin --push
    ```
 
    This creates a tag such as `my-plugin--v1.2.0`. Rollbacks need it, so tag every release.
+
+## Release plugins that depend on each other
+
+`sdd-engineering` and `architecture-review` list other plugins in `dependencies` with a version range, such as `^1.0.0`.
+
+- **Tag every release of a dependency.** Claude Code picks the highest tag that fits the range, so an untagged release may not reach the users of the plugins that need it.
+- **Tag dependencies first:** `engineering-paved-path` and `research-tools`, then `architecture-review`, then `sdd-engineering`.
+- **Removing or renaming a skill or an agent is a major release.** Other plugins call it by name. Update their files and their version range in the same pull request.
 
 ## Roll back a release
 

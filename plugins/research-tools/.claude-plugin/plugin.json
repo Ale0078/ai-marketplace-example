@@ -1,0 +1,16 @@
+{
+  "name": "research-tools",
+  "version": "1.0.0",
+  "description": "A read-only research agent that answers questions about a codebase or from the web, with evidence for every claim",
+  "author": {
+    "name": "Oleksii Dytiuk"
+  },
+  "homepage": "https://github.com/Ale0078/ai-marketplace-example/tree/main/plugins/research-tools",
+  "repository": "https://github.com/Ale0078/ai-marketplace-example",
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "agent",
+    "read-only"
+  ]
+}
