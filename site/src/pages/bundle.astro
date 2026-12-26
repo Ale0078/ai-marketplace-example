@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import { catalog } from '../lib/catalog';
+import { summarize } from '../lib/glyphs';
+
+const base = import.meta.env.BASE_URL;
+const plugins = catalog.plugins.map((p) => ({
+  name: p.name,
+  parts: p.parts,
+  summary: p.external ? 'External source: contents not indexed' : summarize(p.parts),
+}));
+// "<" is escaped so that no text in the catalog can close the script element.
+const data = JSON.stringify(plugins).replaceAll('<', '\\u003c');
+---
+<Base title={`Bundle · ${catalog.marketplace}`} description="Install several plugins at once, for yourself or for everyone on a project.">
+  <main id="main" class="wrap page" style="gap: 32px">
+    <div class="stack" style="gap: 12px">
+      <h1 class="title" id="heading">Your bundle</h1>
+      <p class="lead" style="max-width: 80ch">Install several plugins at once, for yourself or for everyone on a project.</p>
+    </div>
+    <noscript><p>The bundle builder needs JavaScript. Each plugin page shows its own install commands.</p></noscript>
+
+    <div class="shared" id="shared" role="status" hidden>
+      <div>
+        <p><strong>You opened a shared bundle. Your own saved bundle hasn’t changed.</strong></p>
+        <p id="unknown" hidden>Not in this catalog, so left out: <span></span></p>
+      </div>
+      <a href={`${base}bundle/`}>Open my bundle</a>
+    </div>
+
+    <div class="notice" id="nothing" style="padding: 12px 0" hidden>
+      <h2>No plugins picked yet</h2>
+      <p>Choose “Add to bundle” on any plugin, and its install command appears here.</p>
+      <a class="btn solid" href={base}>Browse plugins</a>
+    </div>
+
+    <div class="columns" id="builder" style="row-gap: 40px" hidden>
+      <section class="stack" aria-labelledby="count" style="flex: 1 1 400px">
+        <h2 id="count" aria-live="polite" tabindex="-1" style="font-size: 24px"></h2>
+        <ul class="picked" id="picked"></ul>
+        <div class="row">
+          <button type="button" class="btn" id="copy-link">Copy link to this bundle</button>
+          <a class="btn" href={base}>Add more plugins</a>
+        </div>
+      </section>
+      <section class="box stack" aria-label="Setup" style="flex: 999 1 560px; gap: 22px">
+        <div class="tabs" role="group" aria-label="Who is this for">
+          <button type="button" class="btn" data-audience="me" aria-pressed="true">For me</button>
+          <button type="button" class="btn" data-audience="team" aria-pressed="false">For my team</button>
+        </div>
+        <div class="stack" id="for-me">
+          <p>Run these in your terminal. The first line adds the marketplace, and each line after it installs one plugin.</p>
+          <div class="snippet">
+            <div class="snippet-head">Terminal<button type="button" class="copy" data-copy-from="me-command" aria-label="Copy: Terminal">Copy</button></div>
+            <pre id="me-command" tabindex="0"></pre>
+          </div>
+        </div>
+        <div class="stack" id="for-team" style="gap: 22px" hidden>
+          <div class="stack" style="gap: 12px">
+            <h3>1. Merge this into the project’s settings</h3>
+            <p>Add these keys to <code>.claude/settings.json</code>. If the file already exists, <strong>merge them in</strong>. Don’t paste over what’s there.</p>
+            <div class="snippet">
+              <div class="snippet-head">settings.json<button type="button" class="copy" data-copy-from="team-settings" aria-label="Copy: settings.json">Copy</button></div>
+              <pre id="team-settings" tabindex="0"></pre>
+            </div>
+          </div>
+          <div class="stack" style="gap: 12px">
+            <h3>2. Each teammate installs once</h3>
+            <p>The settings turn the plugins on but <strong>don’t install them</strong>. Each teammate trusts the folder, then runs:</p>
+            <div class="snippet">
+              <div class="snippet-head">Terminal<button type="button" class="copy" data-copy-from="team-command" aria-label="Copy: Terminal">Copy</button></div>
+              <pre id="team-command" tabindex="0"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script type="application/json" id="catalog" set:html={data} is:inline></script>
+  </main>
+  <script>
+    import '../scripts/bundle-page';
+  </script>
+</Base>

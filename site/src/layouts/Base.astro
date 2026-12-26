@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+import Glyph from '../components/Glyph.astro';
+import { REPO_URL } from '../config';
+import { catalog } from '../lib/catalog';
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <script is:inline>
+      // Runs before the first paint, so a dark page never flashes light.
+      (() => {
+        let theme = null;
+        try { theme = localStorage.getItem('theme'); } catch {}
+        const dark = theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
+  </head>
+  <body data-base={base} data-marketplace={catalog.marketplace}>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="band">
+      <div class="wrap">
+        <nav class="nav" aria-label="Site">
+          <a class="brand" href={base}><Glyph type="plugin" size={18} />{catalog.marketplace}</a>
+          <a href={base}>Plugins</a>
+          <a href={`${base}bundle/`}><span>Bundle<span data-bundle-count></span></span></a>
+          <a href={REPO_URL}>GitHub</a>
+          <button type="button" class="btn" data-theme-toggle hidden>Dark theme</button>
+        </nav>
+        <slot name="band" />
+      </div>
+    </header>
+    <slot />
+    <footer>
+      <div class="wrap">
+        <span>Built from marketplace.json. This site makes no third-party requests.</span>
+        <a href={`${REPO_URL}/blob/main/CONTRIBUTING.md`}>Add a plugin</a>
+      </div>
+    </footer>
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

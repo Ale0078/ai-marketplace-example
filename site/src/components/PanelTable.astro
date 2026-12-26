@@ -1,0 +1,11 @@
+---
+/** A table in the "What this plugin can run" panel. The slot holds the rows. */
+interface Props { title: string; columns: [label: string, width: string][] }
+const { title, columns } = Astro.props;
+---
+<div class="table-scroll" tabindex="0" role="region" aria-label={title}>
+  <table>
+    <thead><tr>{columns.map(([label, width]) => <th scope="col" style={`width: ${width}`}>{label}</th>)}</tr></thead>
+    <tbody><slot /></tbody>
+  </table>
+</div>

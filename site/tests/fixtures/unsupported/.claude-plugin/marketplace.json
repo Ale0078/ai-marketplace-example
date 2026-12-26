@@ -1,0 +1,12 @@
+{
+  "name": "ai-marketplace-example",
+  "owner": {
+    "name": "Test"
+  },
+  "plugins": [
+    {
+      "name": "odd-paths",
+      "source": "./plugins/odd-paths"
+    }
+  ]
+}

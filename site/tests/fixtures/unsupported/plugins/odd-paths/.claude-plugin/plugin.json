@@ -1,0 +1,6 @@
+{
+  "name": "odd-paths",
+  "agents": [
+    "./custom/reviewer.md"
+  ]
+}

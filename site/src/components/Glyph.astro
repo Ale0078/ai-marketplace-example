@@ -1,0 +1,8 @@
+---
+import { GLYPHS } from '../lib/glyphs';
+import type { ArtifactType } from '../lib/types';
+
+interface Props { type: ArtifactType; filled?: boolean; size?: number }
+const { type, filled = false, size = 16 } = Astro.props;
+---
+<svg aria-hidden="true" width={size} height={size} viewBox="0 0 16 16"><path d={GLYPHS[type]} fill={filled ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg>
