@@ -77,7 +77,7 @@ docs/retro/ledger.md
    /sdd-engineering:implement specs/plans/refunds.md
    ```
 
-   Claude builds the plan, runs your checks, starts the reviews, and fixes critical and major problems. It asks you which minor ones to fix. The log is in `specs/plans/refunds.run.md`.
+   Claude builds the plan, runs your checks, starts the reviews, and fixes critical and major problems. It asks you which minor ones to fix. The log is in `specs/plans/refunds.run.md`, with the tokens each agent used.
 
 4. **Finish.** Review the diff, apply any migration, and commit. If you want to know where time and tokens went, run `/sdd-engineering:workflow-retro` in the same session.
 
@@ -134,13 +134,13 @@ Options: `--specs-dir <dir>` sets the specs folder, and `--system-part "the API"
 
 ## Good to know
 
-- **Cost:** `spec-creator` and `implementation-planner` use Opus, and the other agents use Sonnet. One `implement` run starts at least three agents.
+- **Cost:** `spec-creator` and `implementation-planner` use Opus, `plan-verifier` uses Haiku, and the other agents use Sonnet. One `implement` run starts at least three agents. The tokens and time of each agent are at the end of the run log. See [measured costs](https://github.com/Ale0078/ai-marketplace-example/blob/main/docs/COST-BASELINE.md).
 - **Something is missing:** if `implement` says that an agent isn't available, check in `/plugin` that all three dependencies are installed and enabled.
 - **It stops:** `implement` stops when the plan lacks a section, when a step blocks a later one, or after three rounds of fixes. It tells you what it needs.
 
 ## Evals
 
-Four cases check that the planner asks before it plans, that the verifier finds a missing step, that `implement` stops on an incomplete plan, and that it finishes a small one. They cost tokens, and the script prints how much. From a clone of this repository:
+Five cases check that the planner asks before it plans, that the verifier finds a missing step, that `implement` stops on an incomplete plan, that it finishes a small one, and that its run log shows the usage. They cost tokens, and the script prints how much. From a clone of this repository:
 
 ```bash
 node scripts/eval.mjs sdd-engineering

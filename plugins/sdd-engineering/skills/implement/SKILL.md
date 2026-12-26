@@ -31,7 +31,7 @@ general agent.
 - Read the plan. It needs: a Steps table, an Execution table, a Verification section and Acceptance criteria. If one
   is missing, stop and tell the user what is missing; they fix the plan with `implementation-planner`.
 - Read the spec in "Requirements source". If its status is `draft`, ask the user whether to go on anyway.
-- Record the baseline: `git status --short` and `git log -1 --oneline`. Files already dirty are not part of this run;
+- Record the baseline: `git status --short`, `git log -1 --oneline`, and the start time from `date -u +%FT%TZ`. Files already dirty are not part of this run;
   list them in the run log.
 - Create the run log `<slug>.run.md` in the plan's folder, from the template at the end of this file.
 
@@ -108,13 +108,16 @@ still open, stop and ask the user. Do not start a fourth round on your own.
 - If plan-verifier says ALL MET, tell the user the spec is ready for `Status: implemented` (they run `spec-creator`
   for that themselves). This skill never starts `spec-creator`.
 - Run `sdd-engineering:engineering-insights` phase 3 with the "Candidate insights" of every agent report, plus your own.
-- Close the run log, and reply with: final verdicts, open gaps, files ready to commit (not committed), migrations to
+- Close the run log. Then add the usage table to its end with the start time from step 1, as the last command of the run:
+  `node "${CLAUDE_SKILL_DIR}/../workflow-retro/scripts/session-stats.mjs" --summary --since <start time> | tee -a <run log>`.
+  If it fails, write "Usage: not available" and the reason instead. Never estimate the numbers.
+- Reply with: final verdicts, the usage total (tokens by type, and time), open gaps, files ready to commit (not committed), migrations to
   approve, and any check of the project that only the user can run.
 
 ## Run log template (`<slug>.run.md`)
 ```
 # Run log — <feature>
-Plan: <path> · Spec: <path> · Started: <date> · Base: <git log -1 --oneline>
+Plan: <path> · Spec: <path> · Started: <start time> · Base: <git log -1 --oneline>
 Pre-existing changes (not part of this run): <paths | None>
 
 ## Waves
@@ -133,4 +136,6 @@ Pre-existing changes (not part of this run): <paths | None>
 
 ## Pending user actions
 - <migrations to approve · checks to run · commit>
+
+## Usage   (added by the script in step 6)
 ```

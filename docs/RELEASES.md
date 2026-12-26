@@ -47,9 +47,41 @@ For the first release, keep the `version` you set in `plugin.json` and start at 
 - **Tag dependencies first:** `engineering-paved-path` and `research-tools`, then `architecture-review`, then `sdd-engineering`.
 - **Removing or renaming a skill or an agent is a major release.** Other plugins call it by name. Update their files and their version range in the same pull request.
 
+## Channels: `main` and `stable`
+
+A channel is a branch of this repository that users choose when they add the marketplace.
+
+| Branch | Serves | Add it with |
+| :- | :- | :- |
+| `main` | The newest release | `Ale0078/ai-marketplace-example` |
+| `stable` | The last release that has proved itself | `Ale0078/ai-marketplace-example#stable` |
+
+A merge to `main` doesn't change `stable`. Users can follow one channel at a time, because both have the same marketplace name.
+
+**Switch a project to another channel.** Use `#main` or `#stable` in the first command. The update also works when the version on the other channel is lower:
+
+```bash
+claude plugin marketplace add Ale0078/ai-marketplace-example#stable --scope project
+claude plugin marketplace update ai-marketplace-example
+claude plugin update sdd-engineering@ai-marketplace-example --scope project
+```
+
+Repeat the last command for each plugin whose version differs between the channels. Then start a new session.
+
+**Move `stable` to a newer release** once its evals pass and it has worked in a real project. Use a release tag, and never force the push:
+
+```bash
+git fetch origin --tags
+git push origin 'sdd-engineering--v1.1.0^{commit}:refs/heads/stable'
+```
+
+This moves all plugins to their state at that tag.
+
 ## Roll back a release
 
-A rollback is a new release with the old files. For example, if 1.3.0 is broken, the files from 1.2.0 are released as 1.3.1. This keeps versions increasing, so nobody has to work out which 1.2.0 they have.
+If a release on `main` is broken, projects can switch to `stable` right away. That helps one project. To fix it for everybody, publish a rollback.
+
+A published rollback is a new release with the old files. For example, if 1.3.0 is broken, the files from 1.2.0 are released as 1.3.1. This keeps versions increasing, so nobody has to work out which 1.2.0 they have.
 
 1. Restore the last good version:
 

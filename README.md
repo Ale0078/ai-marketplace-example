@@ -21,6 +21,8 @@ In a Claude Code session, add the marketplace:
 /plugin marketplace add Ale0078/ai-marketplace-example
 ```
 
+This follows `main`, which has the newest releases. For proven releases only, add `Ale0078/ai-marketplace-example#stable` instead. See [channels](docs/RELEASES.md#channels-main-and-stable).
+
 Then install a plugin by name:
 
 ```text
@@ -45,7 +47,8 @@ Plugins run with your user privileges. Review a plugin before you install it.
 - [Contributing](CONTRIBUTING.md): add a plugin, step by step
 - [Plugin guidelines](docs/PLUGIN-GUIDELINES.md): structure, naming, and common mistakes
 - [Security](docs/SECURITY.md): review checklist and vulnerability reports
-- [Releases](docs/RELEASES.md): versions, rollbacks, updates, renames, and removals
+- [Releases](docs/RELEASES.md): versions, channels, rollbacks, updates, renames, and removals
+- [Cost baseline](docs/COST-BASELINE.md): what one workflow costs, and how a cheaper version was checked
 - [Site specification](docs/SITE-SPEC.md): how the catalog site works
 
 ## License
