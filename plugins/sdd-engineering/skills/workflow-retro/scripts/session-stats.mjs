@@ -2,11 +2,12 @@
 // Deep mode of the `workflow-retro` skill: reads a Claude Code session transcript and its subagent transcripts from disk and
 // prints a bounded Markdown digest (metrics + raw signals). Read-only; writes nothing.
 //
-// Usage: node session-stats.mjs [--session <id>] [--project-dir <dir>] [--since <ISO>] [--json]
+// Usage: node session-stats.mjs [--session <id>] [--project-dir <dir>] [--since <ISO>] [--summary | --json]
 //   --session      session id; default: $CLAUDE_CODE_SESSION_ID, else the newest *.jsonl in the project dir
 //   --project-dir  default: <Claude config dir>/projects/<cwd with every non-alphanumeric char replaced by '-'>,
 //                  else the project dir that holds the session
 //   --since        ignore entries and subagents that start before this ISO time (scope the retro to one workflow)
+//   --summary      print only a usage table, one row per agent; the `implement` skill adds it to its run log
 //   --json         print the raw stats object instead of Markdown
 import fs from 'node:fs';
 import os from 'node:os';
@@ -128,6 +129,19 @@ if (args.includes('--json')) { console.log(JSON.stringify(stats, null, 2)); proc
 
 const k = (n) => (n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n));
 const dur = (ms) => `${Math.round(ms / 1000)}s`;
+if (args.includes('--summary')) {
+  const row = (label, models, t, ms, calls) => `| ${label} | ${models} | ${calls} | ${k(t.input + t.cache_write)} | ${k(t.cache_read)} | ${k(t.output)} | ${dur(ms)} |`;
+  console.log([
+    '## Usage',
+    '| Agent | Model | API calls | New input | Cache read | Output | Time |',
+    '|---|---|---|---|---|---|---|',
+    ...all.map((t) => row(t.label.split(' · ')[0], t.models.join(', ') || '—', t.tok, t.last - t.first, t.calls)),
+    row('**Total**', '', totals, wall, all.reduce((n, t) => n + t.calls, 0)),
+    '',
+    'Tokens, summed over API calls, up to the moment this table was written.',
+  ].join('\n'));
+  process.exit(0);
+}
 const hhmm = (ms) => new Date(ms).toISOString().slice(11, 19);
 const cacheRatio = (t) => { const inp = t.input + t.cache_read + t.cache_write; return inp ? `${Math.round((100 * t.cache_read) / inp)}%` : '—'; };
 const out = [];
